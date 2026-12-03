@@ -1,6 +1,6 @@
 ---
 name: 2-spec
-description: Step 2. Turns the team's Idea Card into SPEC.md by asking questions one at a time, then sends it for review. Also fixes SPEC.md after a FIX FIRST review. Use when the team types /2-spec, pastes an Idea Card, or asks to fix the spec after a review. Don't use for splitting work into parts (use 3-plan) or for building the app (use 4-build).
+description: Step 2. Turns the team's Idea Card into SPEC.md by asking questions one at a time, then checks it and saves it. Also changes an existing SPEC.md. Use when the team types /2-spec, pastes an Idea Card, or asks to change the spec. Don't use for splitting work into parts (use 3-plan) or for building the app (use 4-build).
 ---
 
 # Step 2: Write the spec
@@ -11,8 +11,8 @@ The team turns their Idea Card into SPEC.md. You ask. They answer. You write dow
 
 1. Get the newest save points: `git pull --no-rebase --no-edit`.
 2. Choose the mode:
-   - The student says "fix", "review" or "FIX FIRST": use **Fix mode** at the bottom of this page.
-   - SPEC.md already exists and has the team's content: ask "You already have a SPEC.md. Do you want to fix it after a review, or start again?"
+   - The student asks to change or fix the spec: use **Change mode** at the bottom of this page.
+   - SPEC.md already exists and has the team's content: ask "You already have a SPEC.md. Do you want to change it, or start again?"
    - Otherwise: use **New spec mode**.
 
 ## How to ask questions (for this whole skill)
@@ -142,38 +142,28 @@ Self-check:
 Features: 4, in order. (3 is a good size. The 4th may move to Later if time runs out.)
 ```
 
-3. Help the team fix every "no".
+3. Help the team fix every "no". Do not go on until every answer is yes.
 4. You may mention up to 2 suggestions from Part B of RUBRIC.md. Say they are optional.
 
-### 11. Send for review
+### 11. Save and go on
 
-1. Say: "Now I save the spec and send it to GitHub. The note 'SPEC ready for review' tells Akshay it is ready."
-2. Run this, with this exact message:
-   `git add -A; git commit -m "SPEC ready for review"; git push`
-3. Say:
+1. Every self-check answer must be yes. If one is still no, go back to step 10.
+2. Say: "Now I save the spec and send it to GitHub."
+3. Run: `git add -A; git commit -m "SPEC done"; git push`
+4. Say:
 
 ```
-Your spec is sent for review.
-1. Akshay reviews it at lunch.
-2. The review comes as a GitHub issue. Your phones get a notification.
-3. GO: start a new chat and type /3-plan.
-4. FIX FIRST: type /2-spec and say "read my review and help me fix it".
-Do not start building yet.
+Your spec is saved. Next:
+1. Start a new chat.
+2. Type /3-plan.
 ```
 
-4. Stop here.
+5. Stop here.
 
-## Fix mode
+## Change mode
 
 1. Get the newest save points: `git pull --no-rebase --no-edit`.
-2. Find the review: `gh issue list --state all --limit 50`. Read the issue whose title starts with "Spec review".
-3. Read it with its comments: `gh issue view NUMBER --comments`
-4. If `gh` fails, ask the student to paste the review from their phone.
-5. If the newest verdict is GO, say: "Your review says GO. You can type /3-plan. Do you still want to change the spec?"
-6. If it is FIX FIRST:
-   1. List the asks in plain words, numbered.
-   2. For each ask, ask the team for their answer. One at a time. Do not answer for them.
-   3. Update SPEC.md with their answers. Show what changed in 3 lines or fewer.
-   4. Do the self-check again (step 10 above).
-   5. Run: `git add -A; git commit -m "SPEC ready for review"; git push`
-   6. Say: "Sent again. Akshay checks only what changed, so it is quick. Watch your phones."
+2. Ask: "What do you want to change in SPEC.md?"
+3. Ask the team for their answer to each change. One at a time. Do not answer for them.
+4. Update SPEC.md. Show what changed in 3 lines or fewer.
+5. Do the self-check again (step 10 above). Then do step 11.

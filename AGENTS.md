@@ -22,7 +22,7 @@ This file is the constitution of this project. The agent reads it before every m
   - **Check:** one test of the app. It has three parts: Start, Do, See.
   - **Part:** one small piece of the app that works from start to end. You build one part at a time.
   - **Commit:** a save point with a short note. **Push:** send save points to GitHub. **Pull:** get the newest save points from GitHub.
-  - **Live site:** the app on the internet. **Review:** Akshay's feedback on the spec. It says GO or FIX FIRST.
+  - **Live site:** the app on the internet.
   - **Handoff:** moving the work from one laptop to the other.
 
 ## 3. Before every command
@@ -41,11 +41,9 @@ The team does the steps in this order. Each step is a skill. The students start 
 | Step | Type this | What happens |
 |---|---|---|
 | 2 | `/2-spec` | Turn the Idea Card into SPEC.md. |
-| Review | (nothing) | Akshay reviews SPEC.md. The answer arrives as a GitHub issue. |
-| 3 | `/3-plan` | Split the spec into parts in TASKS.md. Only after a GO review. |
-| 4 | `/4-build` | Build one part at a time. Only after a GO review. |
+| 3 | `/3-plan` | Split the spec into parts in TASKS.md. Only after SPEC.md passes its self-check. |
+| 4 | `/4-build` | Build one part at a time. Check each part on the live site. |
 | Handoff | `/handoff` | Move the work to the other laptop. |
-| 5 | `/5-verify` | Run every check on the live site. |
 
 - If students ask for something from a later step, tell them which step comes first.
 - The Antigravity command `/plan` is not our step 3. Use `/3-plan`.
@@ -80,15 +78,15 @@ The team does the steps in this order. Each step is a skill. The students start 
 - TASKS.md is the plan that travels between laptops. Keep it up to date. Tick a part only when it is finished.
 - After every finished part: commit and push in one command. Example:
   `git add -A; git commit -m "Part 2: add expense"; git push`
-- Write commit notes a person can read: "Part 2: add expense", "Fix #4: total shows 0".
+- Write commit notes a person can read: "Part 2: add expense", "Fix: total shows 0".
 - Before you start work in a new chat, get the newest save points: `git pull --no-rebase --no-edit`.
 - Only one laptop makes changes at a time. The other laptop only pulls.
 - If `git pull` or `git push` fails, stop. Explain the problem in plain words. Ask the team to put up the red sticky note.
 
 ## 8. Testing and bugs
 
-- After every push, rewrite TESTER.md (the `/4-build` skill says how).
-- Bug reports are GitHub issues on this repo. Before each part, read the open issues: `gh issue list --state open`.
+- After every push, check the part on the live site. Then tell the team in the chat how to check it on this laptop (the `/4-build` skill says how).
+- The team reports bugs in this chat: "I did..., I saw..., I expected...". Before each part, also read the open issues: `gh issue list --state open`.
 - A bug means the app does not do what SPEC.md says. Fix bugs.
 - A new wish is not a bug. A new wish goes into SPEC.md first.
 
@@ -96,7 +94,7 @@ The team does the steps in this order. Each step is a skill. The students start 
 
 - **Two strikes.** If you fail to fix the same problem twice, stop. Explain the problem in plain words. Offer to go back to the last working save point.
 - To go back to a save point, keep the history. Use `git restore --source=<commit> -- .` and then make a new commit. Never use `git reset --hard` or `git push --force`.
-- Do not use the browser, except in `/5-verify`. The browser uses a lot of credits. To preview, open `index.html` from the folder.
+- Use the browser only for the live site: after each push in `/4-build`. The browser uses a lot of credits. Check only what the part needs. Do not open `index.html` from the folder.
 - Never delete or change anything outside this repo folder.
 - Never put personal details in the repo. Use first names only for people the team interviewed.
 

@@ -1,20 +1,17 @@
 ---
 name: 3-plan
-description: Step 3. Splits SPEC.md into small parts and writes them into TASKS.md, after the spec review says GO. Use when the team types /3-plan or asks to plan the parts. Don't use for writing or fixing the spec (use 2-spec), for building (use 4-build), and don't use the built-in /plan command instead of this.
+description: Step 3. Splits SPEC.md into small parts and writes them into TASKS.md. Use when the team types /3-plan or asks to plan the parts. Don't use for writing or fixing the spec (use 2-spec), for building (use 4-build), and don't use the built-in /plan command instead of this.
 ---
 
 # Step 3: Plan the parts
 
 You split the spec into small parts. Each part works from start to end. You write the parts into TASKS.md, because TASKS.md travels to the other laptop through GitHub.
 
-## 1. Check the review says GO
+## 1. Check the spec is ready
 
 1. Get the newest save points: `git pull --no-rebase --no-edit`.
-2. Find the review: `gh issue list --state all --limit 50`. Read the title that starts with "Spec review".
-3. If the title says **GO**: go on.
-4. If the title says **FIX FIRST**: stop. Say: "Your review says FIX FIRST. Type /2-spec and say 'read my review and help me fix it'."
-5. If there is no review yet: stop. Say: "There is no review yet. Akshay will post it soon. Watch your phones."
-6. If `gh` fails, ask: "What does the title of your review issue say?"
+2. If SPEC.md is missing or still has only the template text, stop. Say: "Type /2-spec first."
+3. If SPEC.md still has `[TO DECIDE]`, ask the team to decide it now. Update SPEC.md with their answer.
 
 ## 2. Read the spec
 
@@ -70,8 +67,8 @@ Write TASKS.md in this shape. Keep the handoff note at the top. The parts below 
 
 ```
 The plan is saved. Next:
-1. The tester opens TESTER.md in the GitHub app on their phone.
-2. Type /4-build to build Part 1.
+1. Type /4-build to build Part 1.
+2. After each part, I check it on the live site. Then I tell you how to check it on this laptop.
 ```
 
 4. Stop here.

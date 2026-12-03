@@ -1,15 +1,10 @@
-# RUBRIC.md: how your spec is reviewed
+# RUBRIC.md: check your spec
 
-Akshay uses this page to review your SPEC.md. You use the same page to check your own spec first. No surprises.
+Use this page to check your own SPEC.md before you type /3-plan. The agent checks it with you at the end of /2-spec.
 
-The review arrives as a GitHub issue on your repo. Its title is one of these:
+## Part A: Blockers (fix these before you plan)
 
-- **Spec review: GO** means start building. You may also get some suggestions. Suggestions do not stop you.
-- **Spec review: FIX FIRST** means change something first, then send the spec again.
-
-## Part A: Blockers (these mean FIX FIRST)
-
-Your spec gets FIX FIRST only for these 3 things. Each one would break the build today.
+Fix these 3 things before you plan. Each one would break the build today.
 
 1. **The app needs something we cannot build today.**
    It needs a login, a server, sharing data between users, or an API key.
@@ -21,9 +16,9 @@ Your spec gets FIX FIRST only for these 3 things. Each one would break the build
 3. **No "Not doing" section.**
    Fix: write at least 3 things the app will not do.
 
-## Part B: Suggestions (you still get GO)
+## Part B: Suggestions (optional)
 
-These make a spec sharper. They do not stop you from building.
+These make a spec sharper. They do not stop you from planning.
 
 1. **Features:** 3 is a good size for today. More is fine, but building takes longer. Put the features in order, most important first. If time runs out, the last ones move to "Later".
 2. **Person:** one real person, not a group. "Priya, a hostel first-year" is better than "students".
@@ -36,23 +31,15 @@ These make a spec sharper. They do not stop you from building.
 9. **Look and feel:** 3 words.
 10. **No `[TO DECIDE]` left** in the spec.
 
-## Part C: What a review looks like
-
-Every review has:
-
-1. The verdict: GO or FIX FIRST.
-2. One thing you did well.
-3. At most 3 questions to make the spec sharper.
-
 ## Check your own spec (self-check)
 
-Before you push "SPEC ready for review", answer these with yes or no:
+Before you type /3-plan, answer these with yes or no:
 
 1. Does the app work for one person, on one phone, with no login and no server?
 2. Does it have at least 3 checks, each with Start, Do and See?
 3. Can a stranger do each check and say pass or fail?
 4. Is there a "Not doing" list?
 
-Four yeses means your spec is ready.
+Four yeses means your spec is ready. Type /3-plan.
 
 Also look at the number of features. 3 is a good size for today. If you have more, put them in order, most important first.
