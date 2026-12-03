@@ -2,8 +2,8 @@
 
 ## Handoff note
 
-- Done: Part 1, Part 2, Part 3, Part 4: Experience Check
-- Next: Part 5: Edge cases
+- Done: Part 1, Part 2, Part 3, Part 4, Part 5: Edge cases
+- Next: All parts done
 - Known problem: none yet
 
 ## Parts
@@ -12,4 +12,4 @@
 - [x] **Part 2: Trust Check.** Enter sender email, received email, phone number, organisation details, contact person, and fee (or "not included"). Tap Check to get High Risk, Medium Risk, or Low Risk with highlighted reasons, and save the record. Checks: 1, 2, 3.
 - [x] **Part 3: Career Value Check.** Evaluate internship relevance, skills, and certificate value for placements, and show the result with the check. Checks: none yet.
 - [x] **Part 4: Experience Check.** Check for genuine student experiences and benefits, and show the result with the check. Checks: none yet.
-- [ ] **Part 5: Edge cases.** Empty box friendly message, fee amount 0 still verifies sender email, "not included" fee option and returning to update a saved record, checking one record at a time, and 50-record history limit. Checks: 4.
+- [x] **Part 5: Edge cases.** Empty box friendly message, fee amount 0 still verifies sender email, "not included" fee option and returning to update a saved record, checking one record at a time, and 50-record history limit. Checks: 4.

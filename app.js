@@ -200,12 +200,18 @@ function renderRecords(list) {
         <strong>Why:</strong> ${rec.reason}<br>
         <strong>Organisation:</strong> ${rec.orgDetails || 'Not provided'}<br>
         <strong>Phone:</strong> ${rec.phone || 'Not provided'}<br>
-        <strong>Contact person:</strong> ${rec.contactPerson || 'Not provided'}
+        <strong>Contact person:</strong> ${rec.contactPerson || 'Not provided'}<br>
+        <button type="button" class="update-btn" data-id="${rec.id}" style="margin-top:8px;">Update fee or details</button>
       </td>
     `;
 
     row.addEventListener('click', () => {
       detailRow.hidden = !detailRow.hidden;
+    });
+
+    detailRow.querySelector('.update-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      loadRecordIntoForm(rec);
     });
 
     tbody.appendChild(row);
@@ -215,7 +221,22 @@ function renderRecords(list) {
 
 handleResetHook();
 let records = loadRecords();
+let editingId = null;
 renderRecords(records);
+
+function loadRecordIntoForm(rec) {
+  editingId = rec.id;
+  document.getElementById('sender-email').value = rec.senderEmail === '(not entered)' ? '' : rec.senderEmail;
+  document.getElementById('received-email').value = rec.receivedEmail === '(not entered)' ? '' : rec.receivedEmail;
+  document.getElementById('phone-number').value = rec.phone || '';
+  document.getElementById('org-details').value = rec.orgDetails || '';
+  document.getElementById('contact-person').value = rec.contactPerson || '';
+  document.getElementById('fee-status').value = rec.feeStatus || 'not-included';
+  document.getElementById('fee-amount-wrap').hidden = (rec.feeStatus || 'not-included') !== 'amount';
+  document.getElementById('fee-amount').value = rec.feeAmount || '';
+  document.getElementById('check-btn').textContent = 'Update Check';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 document.getElementById('fee-status').addEventListener('change', (e) => {
   const wrap = document.getElementById('fee-amount-wrap');
@@ -235,6 +256,14 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
   const certificateType = document.getElementById('certificate-type').value;
   const studentExperience = document.getElementById('student-experience').value.trim();
   const offerDetails = document.getElementById('offer-details').value.trim();
+
+  if (!senderEmail && !offerDetails) {
+    const box = document.getElementById('result-box');
+    box.hidden = false;
+    box.className = 'result-medium';
+    box.innerHTML = '<strong>Please include the sender email or internship details first to check it.</strong>';
+    return;
+  }
 
   const data = {
     senderEmail,
@@ -256,7 +285,7 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
   renderResult(analysis, career, experienceNote);
 
   const newRecord = {
-    id: Date.now(),
+    id: editingId || Date.now(),
     senderEmail: senderEmail || '(not entered)',
     receivedEmail: receivedEmail || '(not entered)',
     phone,
@@ -268,7 +297,13 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
     reason: analysis.summaryReason
   };
 
-  records.unshift(newRecord);
+  if (editingId) {
+    records = records.map((r) => (r.id === editingId ? newRecord : r));
+    editingId = null;
+    document.getElementById('check-btn').textContent = 'Check';
+  } else {
+    records.unshift(newRecord);
+  }
   records = records.slice(0, 50);
   saveRecords(records);
   renderRecords(records);
