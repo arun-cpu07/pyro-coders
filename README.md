@@ -1,30 +1,16 @@
-# Spec-first starter
+# InternCheck
 
-This is the starter for a spec-first app. A team of students writes the spec. An AI agent builds the app from it, one part at a time. The team checks every part.
+InternCheck helps first-year students check if an internship offer is a scam or real. It analyses the sender's email, company details, fee requests, career value, and student experiences, and saves past records in your browser.
 
-At the finish line, the team rewrites this README for their own app.
+Live site: https://arun-cpu07.github.io/pyro-coders/
 
-## The steps
+## Team (Pyro-Coders)
 
-1. **Think.** Write an Idea Card with the four P's: Person, Pain, Paper, Power.
-2. **Spec.** Type `/2-spec`. The agent asks questions and writes SPEC.md from your answers.
-3. **Review.** Akshay reviews SPEC.md. The answer is GO or FIX FIRST.
-4. **Plan.** Type `/3-plan`. The agent splits the spec into parts in TASKS.md.
-5. **Build.** Type `/4-build`. One part at a time. The tester tests each part on a phone.
-6. **Handoff.** Type `/handoff`. The work moves to the other laptop.
-7. **Verify.** Type `/5-verify`. The agent runs every check on the live site.
+- `arun-cpu07`
+- `Harikrishnant288`
+- `krishnamr1709`
 
-## What is in this folder
-
-| File | What it is |
-|---|---|
-| `AGENTS.md` | The team rules. The agent reads them before every message. |
-| `.agents/skills/` | One skill for each step. A skill is a file of instructions. It is just text. |
-| `SPEC-TEMPLATE.md` | The headings of a spec, with help text. |
-| `RUBRIC.md` | How Akshay reviews your spec. |
-| `TASKS.md` | The plan. It travels between the laptops. |
-| `TESTER.md` | The tester's page. The agent rewrites it after every push. |
-| `index.html` | The app. It starts as a "Coming soon" page. |
+Built spec-first.
 
 ## Credits
 
