@@ -148,7 +148,18 @@ function analyseCareerValue(data, trustRisk) {
   return { valueLabel, valueNote };
 }
 
-function renderResult(analysis, career) {
+function analyseExperience(data, trustRisk) {
+  const exp = data.studentExperience.trim().toLowerCase();
+  if (trustRisk === 'High Risk') {
+    return 'Experience Check: Unverified. Ask seniors who completed this internship before trusting any promised benefits.';
+  }
+  if (/stipend|mentor|senior|review|real project/.test(exp)) {
+    return 'Experience Check: Positive signs (mentions stipend, mentorship, or real project work).';
+  }
+  return 'Experience Check: No student reviews or clear benefits listed yet. Ask past interns if possible.';
+}
+
+function renderResult(analysis, career, experienceNote) {
   const box = document.getElementById('result-box');
   box.hidden = false;
   box.className =
@@ -164,6 +175,7 @@ function renderResult(analysis, career) {
     <p>${analysis.advice}</p>
     <ul>${itemsHtml}</ul>
     <p style="margin-top:8px;"><strong>Career Value: ${career.valueLabel}</strong> — ${career.valueNote}</p>
+    <p style="margin-top:6px;"><strong>${experienceNote}</strong></p>
   `;
 }
 
@@ -221,6 +233,7 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
   const feeAmount = document.getElementById('fee-amount').value;
   const skillsOffered = document.getElementById('skills-offered').value.trim();
   const certificateType = document.getElementById('certificate-type').value;
+  const studentExperience = document.getElementById('student-experience').value.trim();
   const offerDetails = document.getElementById('offer-details').value.trim();
 
   const data = {
@@ -233,12 +246,14 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
     feeAmount,
     skillsOffered,
     certificateType,
+    studentExperience,
     offerDetails
   };
 
   const analysis = analyseTrust(data);
   const career = analyseCareerValue(data, analysis.risk);
-  renderResult(analysis, career);
+  const experienceNote = analyseExperience(data, analysis.risk);
+  renderResult(analysis, career, experienceNote);
 
   const newRecord = {
     id: Date.now(),
