@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'interncheck';
+const FREE_DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'protonmail.com'];
 
 const SAMPLE_RECORDS = [
   {
@@ -48,17 +49,108 @@ function loadRecords() {
   }
 }
 
+function saveRecords(list) {
+  const trimmed = list.slice(0, 50);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+}
+
 function getBadgeClass(risk) {
   if (risk === 'High Risk') return 'badge badge-high';
   if (risk === 'Medium Risk') return 'badge badge-medium';
   return 'badge badge-low';
 }
 
-function renderRecords(records) {
+function analyseTrust(data) {
+  const email = data.senderEmail.trim().toLowerCase();
+  const domain = email.includes('@') ? email.split('@')[1] : '';
+  const localPart = email.includes('@') ? email.split('@')[0] : email;
+  const isFreeDomain = FREE_DOMAINS.includes(domain);
+  const hasNumbersInEmail = /\d/.test(localPart);
+  const detailsLower = (data.offerDetails || '').toLowerCase();
+  const hasUrgency = /urgent|pay now|pay today|limited seats|immediately/.test(detailsLower);
+  const fee = data.feeStatus === 'amount' ? Number(data.feeAmount || 0) : 0;
+
+  const suspicious = [];
+  const legitimate = [];
+
+  if (!domain || isFreeDomain) {
+    suspicious.push(`Sender uses a free or unverified email (${domain || 'no domain'}).`);
+  } else {
+    legitimate.push(`Sender uses a company domain (${domain}).`);
+  }
+
+  if (hasNumbersInEmail) {
+    suspicious.push('Sender email contains numbers, which is common in fake offers.');
+  }
+
+  if (fee > 0) {
+    suspicious.push(`They asked for a fee of ₹${fee}. Real internships do not charge students.`);
+  } else if (data.feeStatus === 'zero') {
+    legitimate.push('No fee is requested.');
+  }
+
+  if (hasUrgency) {
+    suspicious.push('Message uses urgent pressure to make you act fast.');
+  }
+
+  if (data.orgDetails.trim()) {
+    legitimate.push(`Organisation provided: ${data.orgDetails.trim()}.`);
+  } else {
+    suspicious.push('No organisation name or address provided.');
+  }
+
+  let risk = 'Medium Risk';
+  let headline = '';
+  let advice = '';
+
+  if (fee > 0 || (isFreeDomain && hasNumbersInEmail) || (isFreeDomain && hasUrgency)) {
+    risk = 'High Risk';
+    headline = 'High Risk: This might be a scam.';
+    advice = 'Carefully verify further with your college tutors or seniors before replying or paying.';
+  } else if (!isFreeDomain && domain && fee === 0 && data.orgDetails.trim()) {
+    risk = 'Low Risk';
+    const companyName = data.orgDetails.trim();
+    headline = `Low Risk: This is from a trusted source (${companyName}).`;
+    advice = 'The sender domain and company details look legitimate.';
+  } else {
+    risk = 'Medium Risk';
+    headline = 'Medium Risk: Be extra careful when applying.';
+    advice = 'Add more details to InternCheck if they ask for money or fees later.';
+  }
+
+  const reasons = risk === 'Low Risk' ? legitimate : suspicious;
+  return {
+    risk,
+    headline,
+    advice,
+    reasons,
+    summaryReason: reasons.join(' ')
+  };
+}
+
+function renderResult(analysis) {
+  const box = document.getElementById('result-box');
+  box.hidden = false;
+  box.className =
+    analysis.risk === 'High Risk'
+      ? 'result-high'
+      : analysis.risk === 'Medium Risk'
+      ? 'result-medium'
+      : 'result-low';
+
+  const itemsHtml = analysis.reasons.map((r) => `<li>${r}</li>`).join('');
+  box.innerHTML = `
+    <strong>${analysis.headline}</strong>
+    <p>${analysis.advice}</p>
+    <ul>${itemsHtml}</ul>
+  `;
+}
+
+function renderRecords(list) {
   const tbody = document.getElementById('records-body');
   tbody.innerHTML = '';
 
-  records.forEach((rec) => {
+  list.forEach((rec) => {
     const row = document.createElement('tr');
     row.className = 'record-row';
     row.innerHTML = `
@@ -89,7 +181,7 @@ function renderRecords(records) {
 }
 
 handleResetHook();
-const records = loadRecords();
+let records = loadRecords();
 renderRecords(records);
 
 document.getElementById('fee-status').addEventListener('change', (e) => {
@@ -99,7 +191,44 @@ document.getElementById('fee-status').addEventListener('change', (e) => {
 
 document.getElementById('check-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  const resultBox = document.getElementById('result-box');
-  resultBox.hidden = false;
-  resultBox.textContent = 'Trust Check will be added in Part 2.';
+  const senderEmail = document.getElementById('sender-email').value.trim();
+  const receivedEmail = document.getElementById('received-email').value.trim();
+  const phone = document.getElementById('phone-number').value.trim();
+  const orgDetails = document.getElementById('org-details').value.trim();
+  const contactPerson = document.getElementById('contact-person').value.trim();
+  const feeStatus = document.getElementById('fee-status').value;
+  const feeAmount = document.getElementById('fee-amount').value;
+  const offerDetails = document.getElementById('offer-details').value.trim();
+
+  const data = {
+    senderEmail,
+    receivedEmail,
+    phone,
+    orgDetails,
+    contactPerson,
+    feeStatus,
+    feeAmount,
+    offerDetails
+  };
+
+  const analysis = analyseTrust(data);
+  renderResult(analysis);
+
+  const newRecord = {
+    id: Date.now(),
+    senderEmail: senderEmail || '(not entered)',
+    receivedEmail: receivedEmail || '(not entered)',
+    phone,
+    orgDetails,
+    contactPerson,
+    feeStatus,
+    feeAmount: feeStatus === 'amount' ? Number(feeAmount || 0) : 0,
+    risk: analysis.risk,
+    reason: analysis.summaryReason
+  };
+
+  records.unshift(newRecord);
+  records = records.slice(0, 50);
+  saveRecords(records);
+  renderRecords(records);
 });
