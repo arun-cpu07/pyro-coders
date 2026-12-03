@@ -128,7 +128,27 @@ function analyseTrust(data) {
   };
 }
 
-function renderResult(analysis) {
+function analyseCareerValue(data, trustRisk) {
+  const skills = data.skillsOffered.trim();
+  const cert = data.certificateType;
+  let valueLabel = 'Medium Career Value';
+  let valueNote = 'Check if the skills match your placement goals.';
+
+  if (trustRisk === 'High Risk' || cert === 'paid-training') {
+    valueLabel = 'Low Career Value';
+    valueNote = 'Paid training certificates and unverified offers rarely help in placements.';
+  } else if (cert === 'company' && skills) {
+    valueLabel = 'Good Career Value';
+    valueNote = `Real work experience in ${skills} with a company certificate is useful for placements.`;
+  } else if (skills) {
+    valueLabel = 'Medium Career Value';
+    valueNote = `Skills (${skills}) are useful, but confirm if you will do real project work.`;
+  }
+
+  return { valueLabel, valueNote };
+}
+
+function renderResult(analysis, career) {
   const box = document.getElementById('result-box');
   box.hidden = false;
   box.className =
@@ -143,6 +163,7 @@ function renderResult(analysis) {
     <strong>${analysis.headline}</strong>
     <p>${analysis.advice}</p>
     <ul>${itemsHtml}</ul>
+    <p style="margin-top:8px;"><strong>Career Value: ${career.valueLabel}</strong> — ${career.valueNote}</p>
   `;
 }
 
@@ -198,6 +219,8 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
   const contactPerson = document.getElementById('contact-person').value.trim();
   const feeStatus = document.getElementById('fee-status').value;
   const feeAmount = document.getElementById('fee-amount').value;
+  const skillsOffered = document.getElementById('skills-offered').value.trim();
+  const certificateType = document.getElementById('certificate-type').value;
   const offerDetails = document.getElementById('offer-details').value.trim();
 
   const data = {
@@ -208,11 +231,14 @@ document.getElementById('check-form').addEventListener('submit', (e) => {
     contactPerson,
     feeStatus,
     feeAmount,
+    skillsOffered,
+    certificateType,
     offerDetails
   };
 
   const analysis = analyseTrust(data);
-  renderResult(analysis);
+  const career = analyseCareerValue(data, analysis.risk);
+  renderResult(analysis, career);
 
   const newRecord = {
     id: Date.now(),
